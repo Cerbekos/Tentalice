@@ -1,0 +1,146 @@
+/* Custom callout boxes for lobster-wiki */
+
+html body blockquote.callout,
+html body .lbs-blockquote.callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  margin: 1.25rem 0;
+  padding: 0.95rem 1.15rem;
+  border: 1px solid var(--callout-border, #cbd5e1);
+  border-left: 4px solid var(--callout-accent, #3b82f6);
+  border-radius: 8px;
+  background-color: var(--callout-bg, #eff6ff);
+  color: var(--callout-text, #1e293b);
+  font-style: normal;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+html body blockquote.callout::before,
+html body blockquote.callout::after,
+html body .lbs-blockquote.callout::before,
+html body .lbs-blockquote.callout::after {
+  content: none;
+}
+
+html body blockquote.callout .callout-icon,
+html body .lbs-blockquote.callout .callout-icon {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-top: 0.12rem;
+  color: var(--callout-accent, #3b82f6);
+}
+
+html body blockquote.callout .callout-icon svg,
+html body .lbs-blockquote.callout .callout-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+html body blockquote.callout .callout-body,
+html body .lbs-blockquote.callout .callout-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  line-height: 1.7;
+  color: inherit;
+}
+
+html body blockquote.callout .callout-body > :first-child,
+html body .lbs-blockquote.callout .callout-body > :first-child {
+  margin-top: 0;
+}
+
+html body blockquote.callout .callout-body > :last-child,
+html body .lbs-blockquote.callout .callout-body > :last-child {
+  margin-bottom: 0;
+}
+
+html body blockquote.callout .callout-body p,
+html body .lbs-blockquote.callout .callout-body p {
+  margin: 0.45rem 0;
+  color: inherit;
+}
+
+html body blockquote.callout .callout-body ul,
+html body blockquote.callout .callout-body ol,
+html body .lbs-blockquote.callout .callout-body ul,
+html body .lbs-blockquote.callout .callout-body ol {
+  margin: 0.45rem 0;
+  padding-left: 1.35rem;
+  color: inherit;
+}
+
+html body blockquote.callout .callout-body li,
+html body .lbs-blockquote.callout .callout-body li {
+  margin: 0.2rem 0;
+  color: inherit;
+}
+
+html body blockquote.callout .callout-body a,
+html body .lbs-blockquote.callout .callout-body a {
+  color: var(--callout-link, var(--callout-accent, #2563eb));
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+html body blockquote.callout .callout-body code,
+html body .lbs-blockquote.callout .callout-body code {
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  background-color: rgba(15, 23, 42, 0.07);
+  font-size: 0.9em;
+}
+
+/* Variants */
+html body blockquote.callout.callout--info,
+html body .lbs-blockquote.callout.callout--info {
+  --callout-accent: #2563eb;
+  --callout-link: #1d4ed8;
+  --callout-border: #bfdbfe;
+  --callout-bg: #eff6ff;
+  --callout-text: #1e293b;
+}
+
+html body blockquote.callout.callout--warning,
+html body .lbs-blockquote.callout.callout--warning {
+  --callout-accent: #d97706;
+  --callout-link: #b45309;
+  --callout-border: #fde68a;
+  --callout-bg: #fffbeb;
+  --callout-text: #451a03;
+}
+
+html body blockquote.callout.callout--tip,
+html body .lbs-blockquote.callout.callout--tip {
+  --callout-accent: #059669;
+  --callout-link: #047857;
+  --callout-border: #a7f3d0;
+  --callout-bg: #ecfdf5;
+  --callout-text: #064e3b;
+}
+
+html body blockquote.callout.callout--danger,
+html body .lbs-blockquote.callout.callout--danger {
+  --callout-accent: #dc2626;
+  --callout-link: #b91c1c;
+  --callout-border: #fecaca;
+  --callout-bg: #fef2f2;
+  --callout-text: #450a0a;
+}
+
+html body blockquote.callout.callout--todo,
+html body .lbs-blockquote.callout.callout--todo {
+  --callout-accent: #6366f1;
+  --callout-link: #4f46e5;
+  --callout-border: #c7d2fe;
+  --callout-bg: #f8fafc;
+  --callout-text: #334155;
+  border-style: dashed;
+  border-left-style: solid;
+}
