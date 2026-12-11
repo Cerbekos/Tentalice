@@ -1,72 +1,57 @@
-# ZMK Keymap Editor
-## 1.概要
-**ZMK Keymap Editor** は事前に **GitHub** と連携させておくことで、GUI による変更だけで、**GitHub** の **workflow** で自動的にファームウェアのビルドをしてくれます。手軽にタップダンスやレイヤーインジケータの色を変更することが可能です。
+# その他のカスタマイズ（ZMK Studio / GitHubビルド）
 
-![zmkkeymapeditor](../images/zmkkeymapeditor_20260419.jpg)
+通常のキーマップ変更・トラックボール設定・LEDインジケータ配色の調整は、ビルド不要で使える **[Tentalice Keymap Editor（TKE）](?page=tke)** のご利用を推奨しています。
 
-## 2.GitHub 連携方法
-```
-⚠️GitHub のアカウントが必要です。アカウント登録手順は本書の対象外です
-```
-`ZMK keymap Editor` を使用するために、`Tentalice`用のリポジトリをフォークし、アプリケーションを連携します。
+本ページでは、TKE 以外のツールを併用したい場合や、タップダンス定義・ファームウェア設定（`tentalice.conf`）など**ソースコードレベルのカスタマイズ**を行いたい場合の手順を説明します。
 
-### 2-1. リポジトリをフォークする
-1. [zmk-config-tentalice](https://github.com/Cerbekos/zmk-config-tentalice) へアクセス
-2. 右上にある`Fork`をクリック
-3. Create a new fork画面で`Create fork`をクリック
-4. **Actionsタブ**をクリックし、`I understand my workflows, go ahead and enable them`をクリック
-### 2-2. ZMK Keymap Editor にアクセスして GitHub 連携する
-1. [ZMK Keymap Editor](https://nickcoutsos.github.io/keymap-editor)へアクセス
-2. 初回アクセスであればWelcome画面から**GitHub**を選択
-3. **Authenticate with GitHub**の**Login with GitHub**をクリック
-4. 自身のGitHub アカウントでサインイン
-5. **Authorize**ボタンをクリック
-6. Welcome画面で**Add Repository**をクリック
-7. Install Keymap Editor画面でアプリケーションをインストールするリポジトリを選択
-8. **Only select repositories**を選択
-    - `zmk-config-tentalice`をリポジトリを選択
-    - **Install** ボタンをクリック
-9. キーマップが表示されれば成功
+---
 
-## 3.キーマップ変更方法
-```
-ℹ️ZMK Keymap Editorでは、同時に複数のキーを変更できます
-```
+## 1. ZMK Studio を併用する場合
+V2ファームウェアも ZMK Studio プロトコル（`CONFIG_ZMK_STUDIO=y` / `CONFIG_ZMK_STUDIO_LOCKING=n`）を有効にしているため、公式の [ZMK Studio](https://zmk.studio/)（Webアプリ／ネイティブアプリ）からも接続できます。  
+Bluetooth経由でキーマップだけを簡易編集したい場合などに利用できます。
 
-### 3-1.ZMK Keymap Editor(Webアプリ)で、キーマップを変更する
-1. 変更したいキーを選択し、`Behavior`[^1]をクリック
-2. 右に表示されるリストから`Behavior`を選択
-3. 選択した`Behavior`に応じた`Parameters`を選択
-    - 例えば、`Behavior`に`&kp`を選択した場合、`Parameters`で押下する`Keycode`と同時押しする`Modifier`を選択できます
-    - 日本語配列対応のキー[^2]を指定したい場合は、`Behavior`に、`JP_`から始まるマクロを指定します
-    - レイヤーインジケータの色[^3]を変更する場合、`Behavior`に、`rlt_`や`rmt`から始まるマクロを指定します
+> ⚠️ **【重要】V2ファームウェアで ZMK Studio を開く際の注意点**
+> V2では、トラックボール各種設定・LEDインジケータ配色・追加マウスジェスチャーを **`Layer 6`・`Layer 7`（内部設定レイヤー）** の `&tentalice_setting` バインディング等に保存しています。
+> ZMK Studio 上ではこれらの Layer 6・Layer 7 が表示されますが、直接編集・削除しないでください。トラックボール設定やLED配色を変更したい場合は、必ず [Tentalice Keymap Editor（TKE）](?page=tke) を使用してください。
 
-### 3-2.ZMK Keymap Editor(Webアプリ)で、キーマップを保存する
-1. 上部にある`Save`ボタンをクリック
-2. Commit keymap changes画面で`Commit`ボタンをクリック
-3. フォークしたリポジトリの **GitHub Actions** が実行されるため、ファームウェアが生成されるまで数分待つ
-4. 生成が完了したこと（✓がついたこと）を確認する
-    ![alt text](../images/manual-img4.png)
+接続手順の詳細は [V1 ZMK Studio](?page=v1-manual3) の接続手順と同様です（Webアプリは USB接続＋`&out OUT_USB` が必要、ネイティブアプリは Bluetooth / USB 両対応）。
 
-### 3-3.リポジトリからファームウェアをダウンロードする
-1. ファームウェアのダウンロードリンクをクリック
-    ![alt text](../images/manual-img5.png)
-2. **GitHub Actions** の下部にあるダウンロードボタンをクリック
-    ![alt text](../images/manual-img6.png)
-3. `firmware.zip`をPCへダウンロードし保存する
-4. `firmware.zip`を解凍する
-    - `tentalice-xiao_ble__zmk-zmk.uf2`が含まれています
+---
 
-### 3-4.ファームウェアをTentaliceへ反映する
-```
-ℹ️&bootloaderを使用してリセットできます（XIAO BLEのリセットボタンを2度押ししなくてよい）
-```
-1. `Tentalice`を`PC`とUSB接続する
-2. `Tentalice`で`&bootloader`キーコードを押下する(デフォルトキーマップではLayer5にあります)
-    ![alt text](../images/manual-img7.png)
-3. ダウンロードした`tentalice-xiao_ble__zmk-zmk.uf2`を`XIAO BLE`のフォルダへコピーする
-4. 自動的に`Tentalice`が再起動され、変更が反映される
+## 2. GitHub 連携・独自ファームウェアビルド
+以下のような TKE からは変更できない詳細設定をカスタマイズしたい場合は、[zmk-config-tentalice](https://github.com/Cerbekos/zmk-config-tentalice) リポジトリをフォークして GitHub Actions でファームウェアをビルドします。
 
-[^1]:詳細は、[公式ドキュメント](https://zmk.dev/docs/keymaps/behaviors)を参照してください
-[^2]:詳細は、[日本語配列対応について](?page=manual2)を参照してください
-[^3]:詳細は、[概要ページ>3-5.LEDインジケータ](?page=intro)を参照してください
+- タップダンス（`td_CS` / `td_DC` / `td_CME`）の判定時間や割り当て変更
+- 充電・Bluetooth・バッテリーLEDの挙動カスタマイズ（`src/tentalice_led.*`, `src/behavior_*_led.c`）
+- デバウンス時間・スリープ時間・Bluetooth設定などの変更（`boards/shields/tentalice/tentalice.conf`）
+- 工場出荷時のデフォルトキーマップ自体の変更
+
+### 2-1. リポジトリをフォークしてビルドを有効化する
+> ⚠️ GitHub のアカウントが必要です。アカウント登録手順は本書の対象外です。
+1. [zmk-config-tentalice](https://github.com/Cerbekos/zmk-config-tentalice) へアクセスします
+2. 右上の `Fork` をクリックし、`Create fork` で自分のアカウントへフォークします
+3. フォークしたリポジトリの **Actions** タブを開き、`I understand my workflows, go ahead and enable them` をクリックします
+
+### 2-2. ファイルを編集してビルドする
+1. フォークしたリポジトリ内の `config/tentalice.keymap` や `boards/shields/tentalice/tentalice.conf` 等を編集してコミットします
+   - GUI でキーマップを編集したい場合は、[ZMK Keymap Editor](https://nickcoutsos.github.io/keymap-editor) と連携して編集することも可能です（※ZMK Keymap Editor 上でも `layer_6`・`layer_7` は編集しないでください）
+2. コミットすると自動的に **GitHub Actions** が実行されます。数分待ち、完了（✓）になることを確認します
+   ![alt text](../images/manual-img4.png)
+
+### 2-3. ファームウェアをダウンロードする
+1. 完了したワークフローを開き、下部の **Artifacts** から `firmware` をダウンロードします
+   ![alt text](../images/manual-img5.png)
+   ![alt text](../images/manual-img6.png)
+2. ダウンロードした `firmware.zip` を解凍します
+   - 中に `tentalice-xiao_ble__zmk-zmk.uf2` が含まれています
+
+### 2-4. ファームウェアを Tentalice へ書き込む
+> ℹ️ `&bootloader` キーを使用すると、ケースを開けて XIAO BLE のリセットボタンを2度押しせずにブートモードへ入れます。
+1. `Tentalice` を PC と USB ケーブルで接続します
+2. `Tentalice` で `&bootloader` キーを押下します（デフォルトキーマップでは Layer 5 にあります）
+   ![alt text](../images/manual-img7.png)
+3. PC にマウントされた `XIAO-SENSE` ドライブへ `tentalice-xiao_ble__zmk-zmk.uf2` をコピーします
+4. 自動的に再起動され、新しいファームウェアが反映されます
+
+> ℹ️ ZMK Studio / TKE で本体に保存された設定が残っている場合、書き込んだ新しいデフォルトキーマップより本体保存設定が優先されることがあります。
+> 新しいデフォルト設定を反映したい場合は、TKE の **「初期設定に戻す」→「キーボードに保存」** を実行してください。

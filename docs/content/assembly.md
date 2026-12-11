@@ -18,9 +18,15 @@
 
 ## 1.ファームウェアの書き込み
 **1-1.ファームウェアのダウンロード**
-以下のリンクをクリック。
-- [Tentalice firwmware](https://github.com/Cerbekos/Tentalice/tree/main/firmware)
-ファームウェアの名前をクリック。
+以下のリンクから最新の V2 ファームウェアをダウンロードします。
+- [Tentalice firmware（V2最新）](https://github.com/Cerbekos/Tentalice/tree/main/firmware)
+
+:::details 旧バージョン（V1）のファームウェアを使用したい場合
+- [Tentalice firmware（V1アーカイブ）](https://github.com/Cerbekos/Tentalice/tree/main/firmware/v1)
+- V1の機能・操作方法については [V1 概要・機能](?page=v1-intro) をご覧ください。
+:::
+
+ファームウェアの名前（`tentalice-xiao_ble__zmk-zmk.uf2`）をクリック。
 ![alt text](../images/image-1.png)
 ダウンロードをクリックして`uf2ファイル`を保存。
 ![alt text](../images/image-2.png)
@@ -141,10 +147,7 @@ PCBA実装済みです。次の手順へ進んでください。
 :::
 
 ## 7.マウスセンサー基板の取り付け
-```
-ℹ️マウスセンサー基板はばりが残っていると組み立てにくいため、やすりでばりをきれいにしてから
-   取り付けてください。
-```
+> ℹ️ マウスセンサー基板はばりが残っていると組み立てにくいため、やすりでばりをきれいにしてから取り付けてください。
 本工程では、`PMW3610 マウスセンサー`を`ブレークアウトボード`へ取り付けてから、`L字ピンヘッダ`を使ってメイン基板へ取り付けします。
 
 **7-1.電圧レベルの設定**
@@ -207,6 +210,7 @@ PCまたはスマートフォンでBluetoothの接続を行います。Bluetooth
 
 :::details Bluetooth接続のプロファイルの変更やクリア
 初期キーマップではLayer5に配備しています。Layer5は、赤もしくは青のキーを二つ同時押しして入るように設定しています。
+V2ファームウェアでは、プロファイル選択時にベージュ、ペアリング解除時にオレンジ、全解除時に赤色でLEDが3回点滅します（詳細は [LEDインジケータ](?page=led) を参照）。
 ![alt text](../images/image-31.png)
 :::
 :::details もしキーボードが起動しない場合は
