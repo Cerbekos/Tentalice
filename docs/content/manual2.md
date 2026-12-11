@@ -18,8 +18,7 @@
 ### Tentalice Keymap Editor（TKE）での設定方法
 V2ファームウェアでは、[Tentalice Keymap Editor（TKE）](?page=tke) の **「キー候補」→ 分類プルダウンで「Tentaliceキー候補」** を選ぶと、日本語配列用の記号（`JP_` マクロ）を一覧からそのまま選んでキーへ割り当てられます。
 
-> 📷 **画像準備中（TKEでの日本語配列マクロ選択）**: TKE の「Tentaliceキー候補」から日本語マクロを選択しているスクリーンショットを準備後、ここへ差し替えてください。
-<!-- TODO: TKE の「Tentaliceキー候補」から JP_ マクロを選ぶスクリーンショットを挿入 -->
+![zmkke2](../images/TKE9.jpg)
 
 :::details ZMK Keymap Editor / ZMK Studio で選択する場合
 キーマップ変更ツールの `Behavior` 一覧から `JP_`（または `jp_`）で始まるマクロを選択します。

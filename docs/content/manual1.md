@@ -7,9 +7,6 @@
 ## 1. キーマッピング（デフォルト構成）
 少ないキー数（42キー）でも「レイヤー」を駆使することにより、ホームポジションを維持しながら快適に素早くタイピングが可能です。
 
-> 📷 **画像準備中（V2版キーマップ）**: 以下は暫定プレースホルダーです。V2（TKE画面）の Layer 0〜5 スクリーンショットを準備後、差し替えてください。
-<!-- TODO: Layer 0〜5 の V2キーマップ画像（TKEスクリーンショット等）へ差し替え -->
-
 ~ |                     |                         |
 ~ | :---:               | :---                    |
 ~ | [~img-col1]         | [~text-col1]            |
@@ -26,8 +23,8 @@
 - V2ではレイヤー／モッドLEDインジケータをネイティブ制御化したため、標準の `&lt` / `&mt` キーだけで自動点灯します（`tapping-term-ms = 180ms`, `quick-tap-ms = 160ms`, `flavor = hold-preferred`）
 :::
 :::warp img-col1
-![zmkke0](../images/zmkke0_20260419.jpg)
-Layer 0（※V2画像差し替え予定）
+![zmkke0](../images/v2-layer0.jpg)
+Layer 0
 :::
 
 :::warp text-col2
@@ -37,8 +34,8 @@ Layer 0（※V2画像差し替え予定）
 - このレイヤーがアクティブな間、トラックボールは**スクロールモード**になります
 :::
 :::warp img-col2
-![zmkke1](../images/zmkke1_20260419.jpg)
-Layer 1（※V2画像差し替え予定）
+![zmkke1](../images/v2-layer1.jpg)
+Layer 1
 :::
 
 :::warp text-col3
@@ -49,8 +46,8 @@ Layer 1（※V2画像差し替え予定）
 - このレイヤーでもトラックボールは**スクロールモード**になります
 :::
 :::warp img-col3
-![zmkke2](../images/zmkke2_20260419.jpg)
-Layer 2（※V2画像差し替え予定）
+![zmkke2](../images/v2-layer2.jpg)
+Layer 2
 :::
 
 :::warp text-col4
@@ -59,9 +56,8 @@ Layer 2（※V2画像差し替え予定）
 - V2 より右端の上下2キーに **LEDエフェクト切替（`RGB_EFR` / `RGB_EFF`）** を移動
 :::
 :::warp img-col4
-<!-- TODO: Layer 3 の V2キーマップ画像に差し替え（RGB_EFR/RGB_EFF・LC(B)反映版） -->
-![zmkke3](../images/zmkke3_20260419.jpg)
-Layer 3（※V2画像差し替え予定）
+![zmkke3](../images/v2-layer3.jpg)
+Layer 3
 :::
 
 :::warp text-col5
@@ -71,9 +67,8 @@ Layer 3（※V2画像差し替え予定）
 - 右手ホームポジション付近で左クリック・右クリック・スクロール・マウスジェスチャーが可能
 :::
 :::warp img-col5
-<!-- TODO: Layer 4 の V2キーマップ画像に差し替え（右端RGBキー削除版） -->
-![zmkke4](../images/zmkke4_20260419.jpg)
-Layer 4（※V2画像差し替え予定）
+![zmkke4](../images/v2-layer4.jpg)
+Layer 4
 :::
 
 :::warp text-col6
@@ -83,9 +78,8 @@ Layer 4（※V2画像差し替え予定）
 - 誤操作を防ぐため、他レイヤー経由の複数キー押しで入る構成
 :::
 :::warp img-col6
-<!-- TODO: Layer 5 の V2キーマップ画像に差し替え（bt_led・battery_led反映版） -->
-![zmkke5](../images/zmkke5_20260419.jpg)
-Layer 5（※V2画像差し替え予定）
+![zmkke5](../images/v2-layer5.jpg)
+Layer 5
 :::
 
 > ℹ️ V2ファームウェア内部には、トラックボール設定値・LED配色・追加ジェスチャーを保存するための専用領域（`Layer 6`・`Layer 7`）が存在します。
